@@ -1,0 +1,791 @@
+{
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam-labs_mujoco-sim",
+      "module_id": "viam-labs:mujoco-sim",
+      "version": "latest"
+    },
+    {
+      "type": "registry",
+      "name": "hackathons_arm-simjam-module",
+      "module_id": "hackathons:arm-simjam-module",
+      "version": "latest"
+    }
+  ],
+  "components": [
+    {
+      "name": "sim-world",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:world",
+      "attributes": {
+        "props": [
+          {
+            "name": "bar",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.32,
+              0.04,
+              0.04
+            ],
+            "position": [
+              1.0548,
+              -0.25,
+              0.03
+            ],
+            "orientation_wxyz": [
+              0.7071067811865476,
+              0,
+              0,
+              0.7071067811865475
+            ],
+            "mass": 0.01,
+            "color": [
+              0.9,
+              0.45,
+              0.05
+            ],
+            "static_friction": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "floor",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": -11
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4410,
+          "y": 4410,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.55,
+          0.57,
+          0.6
+        ]
+      }
+    },
+    {
+      "name": "arm-1",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1504.8,
+          "y": 0.0,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": 74.76
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-1",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-1",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-1",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-2",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1217.4,
+          "y": 884.5,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": 110.76
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-2",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-2",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-2",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-3",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 465.0,
+          "y": 1431.1,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": 146.76
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-3",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-3",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-3",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-4",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -465.0,
+          "y": 1431.1,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": -177.24
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-4",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-4",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-4",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-5",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -1217.4,
+          "y": 884.5,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": -141.24
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-5",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-5",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-5",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-6",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -1504.8,
+          "y": 0.0,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": -105.24
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-6",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-6",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-6",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-7",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -1217.4,
+          "y": -884.5,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": -69.24
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-7",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-7",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-7",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-8",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -465.0,
+          "y": -1431.1,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": -33.24
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-8",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-8",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-8",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-9",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 465.0,
+          "y": -1431.1,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": 2.76
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-9",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-9",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-9",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "arm-10",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1217.4,
+          "y": -884.5,
+          "z": 0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": 38.76
+          }
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "ur5e",
+        "max_joint_deg_s": 120,
+        "max_joint_deg_s2": 240
+      }
+    },
+    {
+      "name": "gripper-10",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "arm-10",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "arm-10",
+        "asset": "robotiq_2f85"
+      }
+    },
+    {
+      "name": "start-pad",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1054.8,
+          "y": -250,
+          "z": 5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 300,
+          "y": 160,
+          "z": 10
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.2,
+          0.6,
+          0.25
+        ]
+      }
+    },
+    {
+      "name": "goal-pad",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1054.8,
+          "y": 250,
+          "z": 5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 300,
+          "y": 160,
+          "z": 10
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.85,
+          0.65,
+          0.1
+        ]
+      }
+    },
+    {
+      "name": "scene-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:mujoco-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1954,
+          "y": -1954,
+          "z": 2084
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "target": [
+          0,
+          0,
+          0.2
+        ],
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "name": "top-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:mujoco-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": -1,
+          "z": 5412
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "simjam-test",
+      "api": "rdk:service:generic",
+      "model": "hackathons:arm-simjam-module:simjam-test",
+      "attributes": {
+        "world": "sim-world",
+        "chain": [
+          "arm-1",
+          "arm-2",
+          "arm-3",
+          "arm-4",
+          "arm-5",
+          "arm-6",
+          "arm-7",
+          "arm-8",
+          "arm-9",
+          "arm-10"
+        ],
+        "grippers": [
+          "gripper-1",
+          "gripper-2",
+          "gripper-3",
+          "gripper-4",
+          "gripper-5",
+          "gripper-6",
+          "gripper-7",
+          "gripper-8",
+          "gripper-9",
+          "gripper-10"
+        ],
+        "prop": "bar",
+        "handover_points_mm": [
+          [
+            1361.1,
+            442.2,
+            300
+          ],
+          [
+            841.2,
+            1157.8,
+            300
+          ],
+          [
+            0.0,
+            1431.1,
+            300
+          ],
+          [
+            -841.2,
+            1157.8,
+            300
+          ],
+          [
+            -1361.1,
+            442.2,
+            300
+          ],
+          [
+            -1361.1,
+            -442.2,
+            300
+          ],
+          [
+            -841.2,
+            -1157.8,
+            300
+          ],
+          [
+            -0.0,
+            -1431.1,
+            300
+          ],
+          [
+            841.2,
+            -1157.8,
+            300
+          ],
+          [
+            1361.1,
+            -442.2,
+            300
+          ]
+        ],
+        "arm_bases_mm": [
+          [
+            1504.8,
+            0.0
+          ],
+          [
+            1217.4,
+            884.5
+          ],
+          [
+            465.0,
+            1431.1
+          ],
+          [
+            -465.0,
+            1431.1
+          ],
+          [
+            -1217.4,
+            884.5
+          ],
+          [
+            -1504.8,
+            0.0
+          ],
+          [
+            -1217.4,
+            -884.5
+          ],
+          [
+            -465.0,
+            -1431.1
+          ],
+          [
+            465.0,
+            -1431.1
+          ],
+          [
+            1217.4,
+            -884.5
+          ]
+        ],
+        "start_pad_mm": [
+          1054.8,
+          -250
+        ],
+        "goal_pad_mm": [
+          1054.8,
+          250
+        ],
+        "ring_radius_mm": 1504.8,
+        "bar_length_mm": 320.0,
+        "bar_width_mm": 40.0,
+        "grasp_offset_mm": 120
+      }
+    },
+    {
+      "name": "world-state",
+      "api": "rdk:service:world_state_store",
+      "model": "viam-labs:mujoco-sim:world_state",
+      "attributes": {
+        "world": "sim-world"
+      }
+    }
+  ]
+}
