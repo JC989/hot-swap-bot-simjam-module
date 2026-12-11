@@ -9,14 +9,13 @@ and leaves the other 23 untouched.
 - Simulator: MuJoCo ([`viam-labs:mujoco-sim`](https://app.viam.com/module/viam-labs/mujoco-sim))
 - Module: `hackathons:arm-simjam-module`, model `hackathons:arm-simjam-module:simjam-test`
 - Team: JC989 (mechanics) and a teammate (vision)
-- Video: TODO
 
 ## Run it
 
 You need a Viam account and nothing else.
 
 1. In the Viam app, create a machine.
-2. On the CONFIGURE tab, open the JSON view, paste [`machine-configs/mujoco.json`](machine-configs/mujoco.json) and Save.
+2. On the CONFIGURE tab, switch to the JSON view (the **Builder | JSON** toggle at the top-left of the config panel), paste [`machine-configs/mujoco.json`](machine-configs/mujoco.json) and Save.
    It pulls both modules (`viam-labs:mujoco-sim` and this one) from the registry.
 3. Start the simulator: use **Start simulation** in the app, or run `viam-server` on your laptop with this machine's config.
 4. Wait until every resource shows as ready (about 1–3 minutes on the first start, while the modules download).
@@ -24,7 +23,7 @@ You need a Viam account and nothing else.
 
 ## Run the task
 
-Send these to the `simjam-test` service from its DoCommand box (CONFIGURE tab):
+Send these to the `simjam-test` service from its DoCommand box (CONFIGURE tab). The box takes **one command at a time**:
 
 | Command | Returns |
 | --- | --- |
@@ -58,7 +57,7 @@ It **fails** when:
 - any motion has no plan within 30 s
 
 `metrics` reports `inspect_s`, `swap_s`, `run_time_s`, `disturbed_modules` and the vision result.
-Typical pass: about 90 s (inspect 11 s, swap 76 s).
+Typical pass: 70–90 s (inspect about 10 s, swap 60–76 s).
 
 Set the `mismatch_rate` attribute (0–1) so that `reset` sometimes issues a ticket for a healthy module.
 
@@ -86,7 +85,7 @@ To change the scene, edit the constants in `scripts/make_rack.py` and run `pytho
 | --- | --- |
 | Rename the module (once, first) | `python3 scripts/rename.py <your-module>` |
 | Register the module (once) | `viam module create --name <your-module> --public-namespace hackathons`, then `viam module update` |
-| Publish a version | `viam module build start --version 0.0.2 --from-source --wait` |
+| Publish a version | `viam module build start --version 0.0.5 --from-source --wait` |
 | Hot reload onto one machine | `viam module reload --part-id <part id>` |
 | Build locally | `./setup.sh && ./build.sh` |
 
