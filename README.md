@@ -8,7 +8,7 @@ and leaves the other 23 untouched.
 
 - Simulator: MuJoCo ([`viam-labs:mujoco-sim`](https://app.viam.com/module/viam-labs/mujoco-sim))
 - Module: `hackathons:arm-simjam-module`, model `hackathons:arm-simjam-module:simjam-test`
-- Team: JC989 (mechanics) and a teammate (vision)
+- Team: [JC989](https://github.com/JC989), [Glorfindel49](https://github.com/Glorfindel49), [Suvanch](https://github.com/Suvanch)
 
 ## Run it
 
