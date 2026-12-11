@@ -3,7 +3,7 @@
   "module_id": "hackathons:arm-simjam-module",
   "visibility": "public",
   "url": "https://github.com/JC989/arm-simjam-module",
-  "description": "TODO: one sentence on what your simulation does.",
+  "description": "Hot-Swap-Bot: a rail-mounted UR5e drives down a simulated server aisle, confirms the ticketed module by its label and fault light, pulls it and delivers it to a maintenance cubby.",
   "markdown_link": "README.md",
   "models": [
     {

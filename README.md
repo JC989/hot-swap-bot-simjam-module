@@ -1,47 +1,83 @@
-# TODO: your simulation's name
+# Hot-Swap-Bot: datacenter module swap
 
-<!-- Sim Jam entry. Replace every TODO. Judges score "can a developer who has
-     never seen this run it?" from this file alone. -->
+A UR5e rides a 3.2 m floor rail down a server aisle: 2 rows x 4 racks (R1–R8), 3 shelves each, 24 hot-swap
+modules with ArUco labels and status lights. `reset` lights one module's fault light amber and issues a
+ticket. `run` drives to the ticketed module, checks its label and light with the wrist camera, then either pulls it and
+delivers it to a maintenance cubby or refuses a wrong ticket. A passing run puts the faulty module in the cubby
+and leaves the other 23 untouched.
 
-TODO: two or three sentences. What is the scene, what does the robot do, and
-what does a passing run look like?
-
-- Simulator: TODO MuJoCo on a laptop | MuJoCo in the cloud | Isaac Sim in the cloud
-- Module: `hackathons:arm-simjam-module`
-- Team: TODO
+- Simulator: MuJoCo ([`viam-labs:mujoco-sim`](https://app.viam.com/module/viam-labs/mujoco-sim))
+- Module: `hackathons:arm-simjam-module`, model `hackathons:arm-simjam-module:simjam-test`
+- Team: JC989 (mechanics) and a teammate (vision)
 - Video: TODO
 
 ## Run it
 
-<!-- For a stranger with a Viam account and nothing else. -->
+You need a Viam account and nothing else.
 
-1. Create a machine in the Viam app.
-2. CONFIGURE tab, JSON view, paste [`machine-configs/mujoco.json`](machine-configs/mujoco.json) or [`machine-configs/isaac.json`](machine-configs/isaac.json), whichever simulator this entry uses. Save.
-3. TODO: start the simulator (laptop viam-server, or Start simulation in the app).
-4. TODO: what to wait for in LOGS, and how long the first start takes.
+1. In the Viam app, create a machine.
+2. On the CONFIGURE tab, open the JSON view, paste [`machine-configs/mujoco.json`](machine-configs/mujoco.json) and Save.
+   It pulls both modules (`viam-labs:mujoco-sim` and this one) from the registry.
+3. Start the simulator: use **Start simulation** in the app, or run `viam-server` on your laptop with this machine's config.
+4. Wait until every resource shows as ready (about 1–3 minutes on the first start, while the modules download).
+   You should see `sim-world`, `rail`, `arm`, `gripper`, `wrist-cam`, `scene-cam` and `simjam-test`. `scene-cam` shows the whole aisle.
 
 ## Run the task
 
-Send these to the `simjam-test` service (CONFIGURE tab, the service's DoCommand box):
+Send these to the `simjam-test` service from its DoCommand box (CONFIGURE tab):
 
 | Command | Returns |
 | --- | --- |
-| `{"command": "reset"}` | `{"reset": true}` |
-| `{"command": "run"}` | `{"passed": true or false, "summary": "...", "metrics": {...}}` |
-| `{"command": "status"}` | The last `run` result |
+| `{"command": "reset"}` | `{"reset": true, "ticket": "R4-S1"}`: a random faulty module, lit amber |
+| `{"command": "run", "wait": false}` | `{"started": true}`. The run takes about 90 s, so follow it with `status` |
+| `{"command": "status"}` | While running: `{"running": true, "step": "pull R4-S1"}`. After: `{"passed": ..., "summary": "...", "metrics": {...}}` |
+| `{"command": "run"}` | The same run, but it blocks until it finishes (the app's DoCommand box may time out first) |
+| `{"command": "run", "ticket": "R2-S3", "wait": false}` | Runs a ticket of your choice, e.g. a healthy module, to test that the bot refuses it |
+| `{"command": "inspect", "id": "R6-S1"}` | Drives there and returns the vision result only |
 
-TODO: what `run` does and how it decides pass or fail. The task itself is `run_task` in [`src/models/simjam_test.py`](src/models/simjam_test.py).
+What a run does ([`run_task`](src/models/simjam_test.py)):
+
+1. **Inspect.** It folds the arm, drives the rail to the rack, faces the row and takes a wrist-camera image of the module.
+   `check_bay` ([`src/models/rack_vision.py`](src/models/rack_vision.py)) reads the ArUco label and the light colour next to it.
+2. **Refuse or pull.** If the label doesn't match the ticket or the light isn't amber, the bot refuses and drives home.
+   Otherwise it grips the module from the front, pulls it straight out of the rack and carries it back down the aisle.
+3. **Deliver.** It sets the module in the cubby at the end of the aisle.
+
+It **passes** when:
+
+- the faulty module ends up inside the cubby, and no other module moved more than 10 mm, or
+- the ticket named a healthy module and the bot refused it.
+
+It **fails** when:
+
+- it pulls a healthy module
+- it refuses the faulty one
+- it drops or misses the module
+- it knocks a neighbouring module
+- the gripper closes on nothing
+- any motion has no plan within 30 s
+
+`metrics` reports `inspect_s`, `swap_s`, `run_time_s`, `disturbed_modules` and the vision result.
+Typical pass: about 90 s (inspect 11 s, swap 76 s).
+
+Set the `mismatch_rate` attribute (0–1) so that `reset` sometimes issues a ticket for a healthy module.
 
 ## What can go wrong
 
-TODO
+- **`a run is in progress`**: wait for `status` to return a result, then `reset` before the next run.
+- **`no plan to ... within 30 s`**: the motion planner gave up. `reset` and run again; raise `plan_timeout_s` if it repeats.
+- **Modules look plain grey**: the label textures load from this repo's GitHub raw URLs, so the simulator needs internet access.
+- **`Pillow is not installed; vision gets no image`** in LOGS: the build is missing Pillow, so vision cannot see.
+- **The first start is slow**: the MuJoCo module and the UR5e/2F-85 models download once.
+- **Editing `sim-world` attributes and saving**: restart the mujoco-sim module (or the simulation) if you get a duplicate-resource error.
 
 ## Assets
 
-<!-- Meshes, USD files, textures: source and license for each. Large files
-     stay out of Git; link them. -->
+- Racks, shelves, modules, lights and cubby are primitive boxes generated by [`scripts/make_rack.py`](scripts/make_rack.py). This repo, Apache-2.0.
+- Module labels: ArUco `DICT_4X4_50` markers made by [`scripts/make_labels.py`](scripts/make_labels.py) (OpenCV) in [`assets/labels/`](assets/labels/). This repo, Apache-2.0.
+- UR5e arm and Robotiq 2F-85 gripper models come with `viam-labs:mujoco-sim`, under that module's licence.
 
-TODO
+To change the scene, edit the constants in `scripts/make_rack.py` and run `python3 scripts/make_rack.py`, which rewrites `machine-configs/mujoco.json`.
 
 ## Develop
 
@@ -49,7 +85,7 @@ TODO
 | --- | --- |
 | Rename the module (once, first) | `python3 scripts/rename.py <your-module>` |
 | Register the module (once) | `viam module create --name <your-module> --public-namespace hackathons`, then `viam module update` |
-| Publish a version | `viam module build start --version 0.0.1 --from-source --wait` |
+| Publish a version | `viam module build start --version 0.0.2 --from-source --wait` |
 | Hot reload onto one machine | `viam module reload --part-id <part id>` |
 | Build locally | `./setup.sh && ./build.sh` |
 
