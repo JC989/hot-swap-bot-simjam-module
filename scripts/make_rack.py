@@ -240,6 +240,8 @@ def build(labels: bool, speed: float) -> dict:
                     "cubby_mm": [cx, cy, CUBBY_TOP_MM],
                     "cubby_inner_mm": CUBBY_IN_MM,
                     "grip_in_mm": 60,  # grip deep enough that the module does not swing out while the arm folds
+                    "cubby_drop_z_mm": 220,  # gripper clears the cubby walls with room to spare
+                    "plan_timeout_s": 60,
                     "rail_z_mm": RAIL_Z_MM,
                     "rail_length_mm": RAIL_LEN_MM,
                 },
