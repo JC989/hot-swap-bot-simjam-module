@@ -1,10 +1,17 @@
-# Hot-Swap-Bot: datacenter module swap
+# 🤖🔁 Hot-Swap-Bot: a robot technician for the lights-out datacentre
 
-A UR5e rides a 3.2 m floor rail down a server aisle: 2 rows x 4 racks (R1–R8), 3 shelves each, 24 hot-swap
-modules with ArUco labels and status lights. `reset` lights one module's fault light amber and issues a
-ticket. `run` drives to the ticketed module, checks its label and light with the wrist camera, then either pulls it and
-delivers it to a maintenance cubby or refuses a wrong ticket. A passing run puts the faulty module in the cubby
-and leaves the other 23 untouched.
+**This is a simulation.** A server aisle in MuJoCo: 2 rows × 4 racks (R1–R8), 3 shelves each, holding
+**24 line-replaceable units (LRUs)**: hot-swappable server modules, each with an ArUco label and a status
+light. Like real hardware, any one of them can fail.
+
+**Then one does.** `reset` picks a unit at random, its status light flips from green to amber, and a
+repair ticket is raised. A UR5e on a 3.2 m floor rail sets off down the aisle, stops at the ticketed rack
+and **checks with its own eyes**: the wrist camera reads the label and the light. Right unit, really
+faulty? It grips the module, pulls it straight out of the rack and drops it in the maintenance cubby,
+without nudging any of the 23 healthy neighbours. Wrong unit, or a healthy one? It refuses the ticket
+and drives home.
+
+No humans in the aisle. No wrong parts pulled. ⚡ ~10 s to inspect, ~90 s from ticket
 
 - Simulator: MuJoCo ([`viam-labs:mujoco-sim`](https://app.viam.com/module/viam-labs/mujoco-sim))
 - Module: `hackathons:arm-simjam-module`, model `hackathons:arm-simjam-module:simjam-test`
