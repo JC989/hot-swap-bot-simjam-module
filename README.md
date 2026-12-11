@@ -67,7 +67,8 @@ Set the `mismatch_rate` attribute (0–1) so that `reset` sometimes issues a tic
 - **`a run is in progress`**: wait for `status` to return a result, then `reset` before the next run.
 - **`no plan to ... within 30 s`**: the motion planner gave up. `reset` and run again; raise `plan_timeout_s` if it repeats.
 - **Modules look plain grey**: the label textures load from this repo's GitHub raw URLs, so the simulator needs internet access.
-- **`Pillow is not installed; vision gets no image`** in LOGS: the build is missing Pillow, so vision cannot see.
+- **`vision refused ..., which IS the faulty module`**: the camera view was off (label partly hidden, or the light not where vision expects it). The run fails, as it should. `reset` and run again, or send `{"command": "inspect", "id": "R1-S1"}` and look at `wrist-cam` to see what the robot sees.
+- **A refused wrong ticket says `no label found in the image`**: vision sometimes misses the label of a healthy module. The refusal is still correct and the run passes.
 - **The first start is slow**: the MuJoCo module and the UR5e/2F-85 models download once.
 - **Editing `sim-world` attributes and saving**: restart the mujoco-sim module (or the simulation) if you get a duplicate-resource error.
 
