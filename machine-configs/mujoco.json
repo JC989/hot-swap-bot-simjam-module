@@ -2118,6 +2118,7 @@
           300
         ],
         "cubby_inner_mm": 320,
+        "grip_in_mm": 60,
         "rail_z_mm": 300,
         "rail_length_mm": 3200
       }

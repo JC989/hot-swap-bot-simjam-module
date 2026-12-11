@@ -239,6 +239,7 @@ def build(labels: bool, speed: float) -> dict:
                     "module_size_mm": [v * 1000 for v in MODULE_M],
                     "cubby_mm": [cx, cy, CUBBY_TOP_MM],
                     "cubby_inner_mm": CUBBY_IN_MM,
+                    "grip_in_mm": 60,  # grip deep enough that the module does not swing out while the arm folds
                     "rail_z_mm": RAIL_Z_MM,
                     "rail_length_mm": RAIL_LEN_MM,
                 },

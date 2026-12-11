@@ -109,7 +109,10 @@ def find_markers(gray: np.ndarray) -> dict:
             pts = corners.reshape(4, 2).astype(np.float32)
             if mirrored:
                 pts[:, 0] = width - 1 - pts[:, 0]   # flip x back into the original image
-            found.setdefault(marker_to_module(int(marker)), _visual_order(pts))
+            mid, pts = marker_to_module(int(marker)), _visual_order(pts)
+            # Labels show on every face: keep the biggest one, the front face, not a side face.
+            if mid not in found or cv2.contourArea(pts) > cv2.contourArea(found[mid]):
+                found[mid] = pts
     return found
 
 
